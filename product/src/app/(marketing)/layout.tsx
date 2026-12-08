@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { buttonClasses } from "@/components/ui/button";
+import { SITE_NAME } from "@/lib/constants";
+
+export default function MarketingLayout({ children }: LayoutProps<"/">) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-ivory">
+      <header className="sticky top-0 z-20 border-b border-sand/70 bg-ivory/95 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-280 items-center gap-2 px-4 py-3">
+          <Link
+            href="/"
+            className="mr-auto font-serif text-card font-semibold text-ink no-underline"
+          >
+            {SITE_NAME}
+          </Link>
+          <Link
+            href="/#pricing"
+            className="hidden h-11 items-center rounded-xl px-3 text-label font-medium text-ink no-underline hover:bg-linen sm:flex"
+          >
+            Pricing
+          </Link>
+          <Link
+            href="/login"
+            className="flex h-11 items-center rounded-xl px-3 text-label font-medium text-ink no-underline hover:bg-linen"
+          >
+            Sign in
+          </Link>
+          <Link href="/signup" className={buttonClasses({ size: "sm" })}>
+            Try free
+          </Link>
+        </div>
+      </header>
+      <div className="flex-1">{children}</div>
+      <footer className="border-t border-sand">
+        <div className="mx-auto flex w-full max-w-280 flex-wrap items-center gap-x-6 gap-y-2 px-4 py-8 text-label text-muted">
+          <span className="mr-auto font-serif text-card-sm font-semibold text-ink">
+            {SITE_NAME}
+          </span>
+          <Link href="/privacy" className="text-muted">
+            Privacy
+          </Link>
+          <Link href="/terms" className="text-muted">
+            Terms
+          </Link>
+          <span>© {SITE_NAME}</span>
+        </div>
+      </footer>
+    </div>
+  );
+}

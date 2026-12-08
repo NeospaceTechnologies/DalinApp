@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The paid app (product/) is a separate project: don't scan its files. */
+@source not "../../product";
 
 /*
  * Design tokens. Values come from the prototype style guide (see DESIGN.md).

@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored, minified third-party script.
     "public/vendor/**",
+    // The paid app is its own Next project with its own config.
+    "product/**",
   ]),
 ]);
 

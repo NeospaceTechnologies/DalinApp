@@ -1,0 +1,9 @@
+/node_modules
+/.next/
+/out/
+/coverage
+.env*
+!.env.local.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts

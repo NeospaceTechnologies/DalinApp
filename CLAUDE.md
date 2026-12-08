@@ -4,6 +4,8 @@ A private diary website for two people (the owner and their fiancée) to record 
 
 **Status:** Phases 1–4, 6 and 7 done, phase 5 partly (timeline, calendar and entry read view built; dashboard still a placeholder). Supabase project `qhvcmsajbnhqnlsxuhqx` is live with migrations 0001–0005 applied, sign-ups disabled and both accounts created. Photo files live in Cloudinary (cloud `p44yxlqe`). Work through the remaining build phases in order. `DESIGN.md` holds the visual spec from the prototype; where it and this file disagree, the **Decisions** below win.
 
+**The paid product** for other couples lives in `product/`: a separate Next app, Supabase project and Vercel project (Root Directory `product`), with its own `product/CLAUDE.md`. This root app ignores that folder (tsconfig, eslint, prettier, Tailwind `@source not`, and the `vercel.json` `ignoreCommand`). Nothing in `product/` may name or trace back to us.
+
 ---
 
 ## Non-negotiables
