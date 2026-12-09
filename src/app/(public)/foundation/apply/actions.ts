@@ -8,7 +8,12 @@ import {
   verifyDocument,
   type UploadTicket,
 } from "@/lib/cloudinary";
-import { DOCUMENT_KINDS, MAX_DOCUMENTS, type DocumentKind } from "@/lib/foundation";
+import {
+  DOCUMENT_KINDS,
+  FOUNDATION_ENABLED,
+  MAX_DOCUMENTS,
+  type DocumentKind,
+} from "@/lib/foundation";
 import { pushSoon } from "@/lib/push";
 import { createPublicClient } from "@/lib/supabase/public";
 import { applicationSchema, type ApplicationInput } from "@/lib/validation";
@@ -30,6 +35,7 @@ export type SubmitResult = {
 const MIN_FILL_MS = 20_000;
 
 export async function submitApplication(input: ApplicationInput): Promise<SubmitResult> {
+  if (!FOUNDATION_ENABLED) return { error: "Applications are closed." };
   const parsed = applicationSchema.safeParse(input);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
@@ -120,6 +126,7 @@ const ticketRequest = z.object({
 export async function getDocumentTickets(
   input: z.input<typeof ticketRequest>,
 ): Promise<{ tickets?: UploadTicket[]; error?: string }> {
+  if (!FOUNDATION_ENABLED) return { error: "Applications are closed." };
   const parsed = ticketRequest.safeParse(input);
   if (!parsed.success) return { error: "Those files couldn't be prepared." };
   const { applicationId, token, types } = parsed.data;
@@ -146,6 +153,7 @@ const confirmRequest = z.object({
 export async function confirmDocument(
   input: z.input<typeof confirmRequest>,
 ): Promise<{ error?: string }> {
+  if (!FOUNDATION_ENABLED) return { error: "Applications are closed." };
   const parsed = confirmRequest.safeParse(input);
   if (!parsed.success) return { error: "That file couldn't be recorded." };
   const { applicationId, token, publicId, kind, name } = parsed.data;

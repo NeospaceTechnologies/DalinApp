@@ -14,6 +14,7 @@ import { wordsForDay } from "@/lib/daily-words";
 import { greetingInDiary, longTodayInDiary, todayInDiary } from "@/lib/format";
 import { listAuthors, listEntries, type EntryListItem } from "@/lib/queries/entries";
 import { countDrafts, getDraft, getTargetDrafts } from "@/lib/queries/drafts";
+import { FOUNDATION_ENABLED } from "@/lib/foundation";
 import { countNewApplications } from "@/lib/queries/foundation";
 import { getDashboardNotes } from "@/lib/queries/notes";
 import { getMomentsEnabled } from "@/lib/queries/settings";
@@ -40,7 +41,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
     countDrafts(),
     // Reopening a note draft from /admin/drafts: ?draft=<id>.
     typeof draftParam === "string" ? getDraft(draftParam, "note") : null,
-    countNewApplications(),
+    FOUNDATION_ENABLED ? countNewApplications() : 0,
     countMyWorkToday(),
   ]);
   const replyDrafts = await getTargetDrafts(

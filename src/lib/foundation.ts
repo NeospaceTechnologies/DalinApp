@@ -4,6 +4,14 @@
  * The database (migration 0012) enforces the same lists.
  */
 
+/**
+ * The foundation is switched off (Dec 2026): its public and admin pages answer
+ * 404, its links are hidden, its actions refuse, and migration 0015 stops
+ * visitors submitting through the database. Existing applications are kept.
+ * To bring it back: set this to true and re-run the grants at the end of 0012.
+ */
+export const FOUNDATION_ENABLED = false;
+
 /** Placeholder name: change it here (and in the page copy) when it's decided. */
 export const FOUNDATION_NAME = "DaLin Education Foundation";
 export const FOUNDATION_SHORT = "the Foundation";

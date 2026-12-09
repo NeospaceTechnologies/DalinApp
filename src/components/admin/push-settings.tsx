@@ -134,8 +134,8 @@ export function PushSettings() {
       <h2 className="text-section">Phone notifications</h2>
       <p className="text-muted">
         Get a notification on this device when the other one of you writes an entry, leaves a note,
-        comments, replies, updates About us or the bookshelf, and when someone applies to the
-        foundation. Turn it on separately on each phone or computer.
+        comments, replies, or updates About us or the bookshelf. Turn it on separately on each phone
+        or computer.
       </p>
 
       {state === "needs-install" && (

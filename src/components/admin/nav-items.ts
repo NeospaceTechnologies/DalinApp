@@ -2,7 +2,6 @@ import {
   BookOpen,
   Calendar,
   FilePen,
-  GraduationCap,
   House,
   Image as ImageIcon,
   Library,
@@ -27,7 +26,6 @@ export const TAB_ITEMS: NavItem[] = [
 /** Inside the "More" sheet on phones. */
 export const MORE_ITEMS: NavItem[] = [
   { href: "/admin/work", label: "Work", icon: ListChecks },
-  { href: "/admin/foundation", label: "Foundation", icon: GraduationCap },
   { href: "/admin/calendar", label: "Calendar", icon: Calendar },
   { href: "/admin/books", label: "Bookshelf", icon: Library },
   { href: "/admin/vision", label: "Vision board", icon: Sparkles },
