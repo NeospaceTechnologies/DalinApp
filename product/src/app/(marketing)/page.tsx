@@ -1,15 +1,28 @@
 import {
+  Baby,
   BookHeart,
   CalendarHeart,
   Camera,
+  ClipboardCheck,
+  Download,
   Gem,
+  Globe,
+  HandHeart,
   HeartHandshake,
+  Library,
   Lock,
   Mail,
+  MessageCircleHeart,
+  Milestone,
+  Printer,
+  Rocket,
+  ShieldCheck,
   Sparkles,
   Sun,
   Target,
   Users,
+  Wallet,
+  Wine,
   type LucideIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -19,40 +32,142 @@ import { DeletedNotice } from "@/components/marketing/deleted-notice";
 import { Pricing } from "@/components/marketing/pricing";
 import { WaitlistForm } from "@/components/marketing/waitlist-form";
 import { buttonClasses } from "@/components/ui/button";
-import { SINGLES_PRICE_NOTE, SITE_NAME, TAGLINE, TRIAL_DAYS } from "@/lib/constants";
+import {
+  CUSTOM_DOMAIN,
+  NEW_FEATURE_PROMISE,
+  SINGLES_PRICE_NOTE,
+  SITE_NAME,
+  TAGLINE,
+  TRIAL_DAYS,
+} from "@/lib/constants";
 
 export const metadata: Metadata = { title: { absolute: `${SITE_NAME}: ${TAGLINE}` } };
 
-const CORE: { icon: LucideIcon; title: string; text: string }[] = [
+type Feature = { icon: LucideIcon; title: string; text: string };
+
+/** The landing page's feature tour, in themed groups. Only list what is built. */
+const GROUPS: { title: string; lead: string; features: Feature[] }[] = [
   {
-    icon: BookHeart,
-    title: "Your private diary",
-    text: "Write about your days together, add photos, and look back on a timeline and calendar of your life as a couple.",
+    title: "Remember everything, together",
+    lead: "The little moments are the ones you forget first: what you ate on your first date, the joke that still makes you laugh, the day you knew. Write them down while they're fresh.",
+    features: [
+      {
+        icon: BookHeart,
+        title: "A diary for two",
+        text: "Either of you can write about your day in seconds from your phone: a title, a few lines, a mood, a place and photos. Your partner sees it, comments, and adds their side.",
+      },
+      {
+        icon: CalendarHeart,
+        title: "Timeline and calendar",
+        text: "Scroll back through your life month by month, or open the calendar and tap any day to see what happened. Filter by who wrote it, mood or kind of day.",
+      },
+      {
+        icon: Camera,
+        title: "Every photo, kept safe",
+        text: "A private photo library for the two of you, with location data removed before anything leaves your phone. Up to 15 GB, about 30,000 photos.",
+      },
+      {
+        icon: Milestone,
+        title: "Our story",
+        text: "The milestones that made you: the day you met, your first trip, the proposal. Plus every birthday and anniversary, with a reminder on your home screen before it comes round.",
+      },
+    ],
   },
   {
-    icon: Mail,
-    title: "Love notes that arrive on time",
-    text: "Write a note today and choose the morning it appears for them. A small surprise that means a lot.",
+    title: "Love each other on purpose",
+    lead: "Busy weeks make it easy to drift. DaLin gives you small, daily ways to reach for each other.",
+    features: [
+      {
+        icon: Mail,
+        title: "Love notes that arrive on time",
+        text: "Write a note tonight and choose the morning it appears on their phone. They can send one reply. Perfect for trips, hard weeks and ordinary Tuesdays.",
+      },
+      {
+        icon: Sun,
+        title: "Daily words",
+        text: "Every morning, each of you gets a verse from the Bible or the Quran (or none, your choice) and a word of love, romance and encouragement. Never the same as your partner's.",
+      },
+      {
+        icon: MessageCircleHeart,
+        title: "Comments and notifications",
+        text: "React to what your partner wrote, and get a gentle phone notification when they write about your day, leave you a note or reply.",
+      },
+      {
+        icon: Wine,
+        title: "Date ideas",
+        text: "Keep a shared list of dates you want to go on, plan the next one, and tick them off as you go.",
+      },
+    ],
   },
   {
-    icon: Sun,
-    title: "Daily words",
-    text: "Each morning: a verse from the Bible or the Quran (or none, your choice), plus love, romance and encouragement.",
+    title: "Grow closer, and talk about what matters",
+    lead: "Strong couples talk about the big things before they become hard things.",
+    features: [
+      {
+        icon: HeartHandshake,
+        title: "Big conversations",
+        text: "Twelve guided topics, from money and faith to children, family and roles at home. Each of you answers privately; your partner's answer only appears once you've given yours.",
+      },
+      {
+        icon: Library,
+        title: "A shared bookshelf",
+        text: "Keep track of the books you read together, with a favourite line and private reading notes from each of you.",
+      },
+      {
+        icon: ClipboardCheck,
+        title: "Monthly check-in",
+        text: "For married couples: once a month, each of you shares how you're really doing. Your partner's answers appear once you've given yours.",
+      },
+      {
+        icon: HandHeart,
+        title: "Gratitude and prayer journal",
+        text: "For married couples: write what you're thankful for and what you're praying about, and look back on how those prayers were answered.",
+      },
+    ],
   },
   {
-    icon: Camera,
-    title: "Every photo, kept safe",
-    text: "Private by default, with location data removed. Only the two of you can see them.",
+    title: "Plan your future, side by side",
+    lead: "From the wedding to the family home, plan it together in the same place you keep your memories.",
+    features: [
+      {
+        icon: Gem,
+        title: "Wedding planner",
+        text: "For dating couples: checklist, budget, vendors, a guest list with private invitations and online RSVP, QR access cards, door check-in on the day, and a record of every gift.",
+      },
+      {
+        icon: Target,
+        title: "Vision board",
+        text: "For married couples: your dreams for faith, family, home, health and work, for each of you and for the family, from 'dreaming of it' to 'achieved'.",
+      },
+      {
+        icon: Wallet,
+        title: "Home, money and work",
+        text: "For married couples: a monthly household money plan and a shared planner for home tasks and your businesses, so nothing falls between you.",
+      },
+      {
+        icon: Baby,
+        title: "Children",
+        text: "For married couples: keep your children's milestones and write them sealed letters to open when they're grown.",
+      },
+    ],
   },
-  {
-    icon: Target,
-    title: "Talk, plan and dream",
-    text: "Big conversations about money, faith and family, a list of date ideas, and the milestones and birthdays that make up your story.",
-  },
+];
+
+const TRUST: Feature[] = [
   {
     icon: Lock,
     title: "Just the two of you",
-    text: "No feed, no followers, no ads. Your space is locked to your two accounts, and your words are never sold.",
+    text: "No feed, no followers, no ads. Your space opens only for your two accounts, and that's enforced by the database itself, not just the app.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Your words are never sold",
+    text: "We don't use what you write or upload for advertising, and your faith choice is used for nothing but your daily verse.",
+  },
+  {
+    icon: Download,
+    title: "Yours to keep",
+    text: "Download everything you've written at any time. If a subscription ends, nothing is deleted: your space simply becomes read-only.",
   },
 ];
 
@@ -88,6 +203,14 @@ const FAQ = [
   {
     q: "How do we pay?",
     a: "By card through Stripe, monthly or yearly, for both of you together. Cancel any time from Plan & billing; your space stays open until the end of the period you paid for.",
+  },
+  {
+    q: "Can we have our own web address?",
+    a: `Yes. For $${CUSTOM_DOMAIN.price} a year we register an address with your names, like ${CUSTOM_DOMAIN.example}, and set it up so your space opens there. It stays private: only the two of you can sign in. Ask from Plan & billing once you've signed up.`,
+  },
+  {
+    q: "Will it keep getting better?",
+    a: `Yes. ${NEW_FEATURE_PROMISE} New features arrive in your space automatically; there's nothing to install.`,
   },
   {
     q: "Is it an app I install?",
@@ -142,26 +265,97 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Core */}
+      {/* Feature tour */}
       <section aria-labelledby="core" className="bg-linen/60">
-        <div className="mx-auto flex max-w-280 flex-col gap-10 px-4 py-16 md:py-24">
-          <div className="flex max-w-160 flex-col gap-3">
+        <div className="mx-auto flex max-w-280 flex-col gap-14 px-4 py-16 md:gap-20 md:py-24">
+          <div className="flex max-w-180 flex-col gap-4">
             <h2 id="core" className="text-section md:text-section-lg">
               Everything you share, in one quiet place
             </h2>
-            <p className="text-ink-soft">
-              The little moments are the ones you forget first. Keep them, together.
+            <p className="text-lead text-ink-soft">
+              Your photos are on one phone, your plans in a group chat, your dreams in a notebook,
+              and the story of how you fell in love mostly in your heads. {SITE_NAME} brings it all
+              into one private home that belongs to the two of you: somewhere to remember together,
+              love each other on purpose, talk about what matters and plan the life you&rsquo;re
+              building.
             </p>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex flex-col gap-2 rounded-2xl bg-ivory p-6">
-                <Icon aria-hidden className="size-6 text-accent" strokeWidth={1.6} />
-                <h3 className="text-card-sm">{title}</h3>
-                <p className="text-ink-soft">{text}</p>
+          {GROUPS.map((group, i) => (
+            <div key={group.title} className="flex flex-col gap-6">
+              <div className="flex max-w-180 flex-col gap-2">
+                <span className="text-caption font-semibold tracking-wide text-accent-dark uppercase">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-card md:text-section">{group.title}</h3>
+                <p className="text-ink-soft">{group.lead}</p>
+              </div>
+              <FeatureGrid features={group.features} columns={2} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Legacy */}
+      <section aria-labelledby="legacy">
+        <div className="mx-auto grid max-w-280 gap-10 px-4 py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:py-24">
+          <div className="flex flex-col gap-4">
+            <Printer aria-hidden className="size-8 text-accent" strokeWidth={1.5} />
+            <h2 id="legacy" className="text-section md:text-section-lg">
+              A legacy you&rsquo;ll be glad you kept
+            </h2>
+            <p className="text-lead text-ink-soft">
+              One day you&rsquo;ll want to remember exactly how it felt: the nervous first dates,
+              the arguments you worked through, the prayers that were answered, the morning your
+              first child was born.
+            </p>
+            <p className="text-ink-soft">
+              Every entry, note, photo and milestone you keep here adds up to the story of your
+              love, told by the two people who lived it. Read it together on your tenth anniversary.
+              Print your year as a book. Leave sealed letters for your children to open when
+              they&rsquo;re grown. Someday, it may be the most precious thing your family owns.
+            </p>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {[
+              ["Year one", "The dates, the trips, the day you knew."],
+              ["The wedding", "Every plan, every guest, every gift, kept for good."],
+              ["The first home", "Your vision board, your budget, your first big dreams."],
+              ["The children", "Their first steps, and letters waiting for them."],
+              ["Year twenty", "A whole life together, in your own words."],
+            ].map(([title, text]) => (
+              <li key={title} className="flex gap-4 rounded-2xl border border-sand bg-ivory p-5">
+                <span aria-hidden className="mt-2 size-2.5 shrink-0 rounded-full bg-accent" />
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-serif text-card-sm font-semibold">{title}</span>
+                  <span className="text-ink-soft">{text}</span>
+                </div>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Trust */}
+      <section aria-labelledby="trust" className="bg-linen/60">
+        <div className="mx-auto flex max-w-280 flex-col gap-8 px-4 py-16 md:py-24">
+          <h2 id="trust" className="max-w-160 text-section md:text-section-lg">
+            Private by design, and always yours
+          </h2>
+          <FeatureGrid features={TRUST} columns={3} />
+        </div>
+      </section>
+
+      {/* Always growing */}
+      <section aria-labelledby="growing" className="bg-rose-tint/40">
+        <div className="mx-auto flex max-w-200 flex-col items-center gap-4 px-4 py-16 text-center md:py-20">
+          <Rocket aria-hidden className="size-8 text-accent" strokeWidth={1.5} />
+          <h2 id="growing" className="text-section md:text-section-lg">
+            Always growing with you
+          </h2>
+          <p className="max-w-140 text-lead text-ink-soft">
+            {NEW_FEATURE_PROMISE} We build {SITE_NAME} around what couples ask for, and every new
+            feature lands in your space automatically, on the same plan.
+          </p>
         </div>
       </section>
 
@@ -229,6 +423,22 @@ export default function LandingPage() {
             </p>
           </div>
           <Pricing />
+          <aside
+            aria-labelledby="custom-domain"
+            className="flex flex-col gap-3 rounded-2xl border border-sand bg-linen/60 p-6 sm:flex-row sm:items-center sm:gap-6"
+          >
+            <Globe aria-hidden className="size-8 shrink-0 text-accent" strokeWidth={1.5} />
+            <div className="flex flex-col gap-1">
+              <h3 id="custom-domain" className="text-card-sm">
+                Add-on: your own web address, ${CUSTOM_DOMAIN.price} a year
+              </h3>
+              <p className="text-ink-soft">
+                Open your space at an address with your names, like {CUSTOM_DOMAIN.example}. We
+                register the domain and set it all up for you. Still private: only the two of you
+                can sign in. Ask for it from Plan &amp; billing.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -288,6 +498,20 @@ export default function LandingPage() {
         </div>
       </section>
     </>
+  );
+}
+
+function FeatureGrid({ features, columns }: { features: Feature[]; columns: 2 | 3 }) {
+  return (
+    <ul className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
+      {features.map(({ icon: Icon, title, text }) => (
+        <li key={title} className="flex flex-col gap-2 rounded-2xl bg-ivory p-6">
+          <Icon aria-hidden className="size-6 text-accent" strokeWidth={1.6} />
+          <h4 className="text-card-sm">{title}</h4>
+          <p className="text-ink-soft">{text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

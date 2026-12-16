@@ -27,6 +27,8 @@ The paid, multi-couple version of DaLin, at **dalin.app**. It lives in `product/
 | Married                          | $2       | $20    | 15 GB   | Core + married features                        |
 | Singles                          | under $1 |        |         | "Coming soon"; waitlist only (`join_waitlist`) |
 
+- **Custom domain add-on: $70 a year** (`CUSTOM_DOMAIN`), the couple's own address (e.g. `amaandtunde.com`) opening their space. Requested by email from Plan & billing; set up by hand (buy the domain, add it to the Vercel project, add `https://<domain>/auth/confirm` to Supabase redirect URLs) and paid through a Stripe payment link.
+- **Public promise:** at least one new feature every month (`NEW_FEATURE_PROMISE`), shown on the landing and About pages. Keep it true.
 - **3-day free trial, no card**, from couple creation (`trial_ends_at`). The owner can extend trials at `/admin`.
 - Prices live in `src/lib/constants.ts` (`PLANS`, feature lists `SHARED_FEATURES`, `DATING_FEATURES`, `MARRIED_FEATURES`) and must match the Stripe prices.
 - **Stripe** (`src/lib/billing.ts`): Checkout (keeps the remaining trial), Customer Portal, webhook at `/api/stripe/webhook`. Stripe `trialing`/`active` map to our `active`; `past_due` gets 3 days' grace; canceled stays active until `current_period_end`. Switching dating → married in Settings moves the subscription to the married price **from the next renewal** (no proration).
@@ -66,7 +68,7 @@ Same Cloudinary account as the personal site (decided Dec 2026: switch only when
 
 ## Routes
 
-- Marketing: `/`, `/privacy`, `/terms`. Auth: `/signup`, `/login`, `/check-email`, `/forgot-password`, `/reset-password`, `/auth/confirm`. `/onboarding`, `/join/[code]`.
+- Marketing: `/`, `/about` (no founder story, ever), `/privacy`, `/terms`. Auth: `/signup`, `/login`, `/check-email`, `/forgot-password`, `/reset-password`, `/auth/confirm`. `/onboarding`, `/join/[code]`.
 - App: `/app/**` (see `src/components/app/nav-items.ts`). Guests: `/i/[token]`, `/i/[token]/door` (public, noindex). Owner: `/admin` (+ `/admin/export?list=marketing|waitlist`), 404 unless in `private.admins`.
 - `src/proxy.ts` sends signed-out visitors on `/app`, `/admin` or `/onboarding` to `/login?next=…`; `safeNext()` allows only internal paths.
 - API: `/api/stripe/webhook`, `/api/cron/push` (Vercel Cron, hourly, `CRON_SECRET`).

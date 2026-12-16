@@ -14,6 +14,12 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             {SITE_NAME}
           </Link>
           <Link
+            href="/about"
+            className="hidden h-11 items-center rounded-xl px-3 text-label font-medium text-ink no-underline hover:bg-linen sm:flex"
+          >
+            About
+          </Link>
+          <Link
             href="/#pricing"
             className="hidden h-11 items-center rounded-xl px-3 text-label font-medium text-ink no-underline hover:bg-linen sm:flex"
           >
@@ -36,6 +42,12 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           <span className="mr-auto font-serif text-card-sm font-semibold text-ink">
             {SITE_NAME}
           </span>
+          <Link href="/about" className="text-muted">
+            About
+          </Link>
+          <Link href="/#pricing" className="text-muted">
+            Pricing
+          </Link>
           <Link href="/privacy" className="text-muted">
             Privacy
           </Link>

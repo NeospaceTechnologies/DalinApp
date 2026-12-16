@@ -32,6 +32,20 @@ export const PLANS: Record<
   },
 };
 
+/**
+ * Optional add-on: the couple's own web address (for example amaandtunde.com) opening
+ * their space. Set up by hand by the owner (buy the domain, add it in Vercel and to the
+ * Supabase redirect URLs); requested by email, paid yearly.
+ */
+export const CUSTOM_DOMAIN = {
+  price: 70,
+  example: "amaandtunde.com",
+  email: "hello@dalin.app",
+};
+
+/** Our public promise, shown on the landing and About pages. */
+export const NEW_FEATURE_PROMISE = "At least one new feature every month, at no extra cost.";
+
 /** Singles: announced on the landing page, not on sale yet. */
 export const SINGLES_PRICE_NOTE = "under $1 a month";
 

@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { describedBy, Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 function TextField({
   name,
@@ -29,17 +30,17 @@ function TextField({
   hint?: string;
 }) {
   const error = state.fieldErrors?.[name];
+  const shared = {
+    id: name,
+    name,
+    autoComplete,
+    defaultValue: state.values?.[name],
+    "aria-invalid": Boolean(error) || undefined,
+    "aria-describedby": describedBy(name, { hint, error }),
+  };
   return (
     <Field id={name} label={label} hint={hint} error={error}>
-      <Input
-        id={name}
-        name={name}
-        type={type}
-        autoComplete={autoComplete}
-        defaultValue={state.values?.[name]}
-        aria-invalid={Boolean(error) || undefined}
-        aria-describedby={describedBy(name, { hint, error })}
-      />
+      {type === "password" ? <PasswordInput {...shared} /> : <Input {...shared} type={type} />}
     </Field>
   );
 }

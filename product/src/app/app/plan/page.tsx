@@ -1,10 +1,17 @@
 import { format, parseISO } from "date-fns";
-import { Check } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import type { Metadata } from "next";
 import { CheckoutButton, ManageBillingButton } from "@/components/app/plan-buttons";
+import { buttonClasses } from "@/components/ui/button";
 import { requireCouple } from "@/lib/auth";
 import { accessSummary } from "@/lib/access";
-import { DATING_FEATURES, MARRIED_FEATURES, PLANS, SHARED_FEATURES } from "@/lib/constants";
+import {
+  CUSTOM_DOMAIN,
+  DATING_FEATURES,
+  MARRIED_FEATURES,
+  PLANS,
+  SHARED_FEATURES,
+} from "@/lib/constants";
 import { formatBytes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -110,6 +117,30 @@ export default async function PlanPage({ searchParams }: PageProps<"/app/plan">)
           {formatBytes(couple.storageUsedBytes)} of {plan.storageGb} GB used. Photos are resized to
           about half a megabyte each.
           {couple.stage === "dating" && " The Married plan has 15 GB."}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-xl border border-sand p-5">
+        <h2 className="flex items-center gap-2 text-card-sm">
+          <Globe aria-hidden className="size-5 text-accent" strokeWidth={1.8} />
+          Your own web address
+        </h2>
+        <p className="text-ink-soft">
+          Open your space at an address with your names, like {CUSTOM_DOMAIN.example}, for $
+          {CUSTOM_DOMAIN.price} a year. We register the domain for you and set everything up. It
+          stays private: only the two of you can sign in.
+        </p>
+        <div>
+          <a
+            href={`mailto:${CUSTOM_DOMAIN.email}?subject=${encodeURIComponent("Our own web address")}`}
+            className={buttonClasses({ variant: "secondary" })}
+          >
+            Ask for your address
+          </a>
+        </div>
+        <p className="text-caption text-muted">
+          Tell us the address you&rsquo;d like and we&rsquo;ll check it&rsquo;s free and send you a
+          payment link.
         </p>
       </section>
 
