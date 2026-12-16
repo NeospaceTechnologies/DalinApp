@@ -29,6 +29,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DeletedNotice } from "@/components/marketing/deleted-notice";
+import { SeasonalBanner } from "@/components/marketing/seasonal-banner";
 import { Pricing } from "@/components/marketing/pricing";
 import { WaitlistForm } from "@/components/marketing/waitlist-form";
 import { buttonClasses } from "@/components/ui/button";
@@ -264,6 +265,8 @@ export default function LandingPage() {
           </p>
         </div>
       </section>
+
+      <SeasonalBanner />
 
       {/* Feature tour */}
       <section aria-labelledby="core" className="bg-linen/60">
