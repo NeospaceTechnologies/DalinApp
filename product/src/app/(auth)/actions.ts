@@ -58,6 +58,23 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
       return { values, error: "Too many attempts. Wait a minute and try again." };
     if (error.code === "weak_password")
       return { values, fieldErrors: { password: "Choose a stronger password." } };
+    if (error.code === "email_address_invalid")
+      return { values, fieldErrors: { email: "Use an email address you can open." } };
+    if (error.code === "user_already_exists" || error.code === "email_exists")
+      return { values, error: "There's already an account with that email. Sign in instead." };
+    if (error.code === "signup_disabled")
+      return { values, error: "New sign-ups are paused right now. Please try again later." };
+    // Shows in the Vercel logs; never log the email or password.
+    console.error("signUp failed", {
+      status: error.status,
+      code: error.code,
+      message: error.message,
+    });
+    if (error.code === "email_address_not_authorized" || /sending .*email/i.test(error.message))
+      return {
+        values,
+        error: "We couldn't send your confirmation email. Please try again in a few minutes.",
+      };
     return { values, error: "Couldn't create your account. Check your details and try again." };
   }
   // With email confirmation on (recommended), there's no session until they click the link.

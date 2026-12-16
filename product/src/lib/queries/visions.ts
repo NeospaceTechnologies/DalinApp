@@ -34,7 +34,7 @@ type VisionRow = {
   photo: PhotoRow | PhotoRow[] | null;
 };
 
-const VISION_COLUMNS = `id, title, area, owner_id, description, target_date, status, achieved_on, photo:photos!visions_photo_id_fkey(${PHOTO_COLUMNS})`;
+const VISION_COLUMNS = `id, title, area, owner_id, description, target_date, status, achieved_on, photo:photos!visions_photo_id_couple_id_fkey(${PHOTO_COLUMNS})`;
 
 /** True for "relation doesn't exist" (migration 0002 not run yet). */
 const missingTable = (code?: string) => code === "42P01" || code === "PGRST205";
