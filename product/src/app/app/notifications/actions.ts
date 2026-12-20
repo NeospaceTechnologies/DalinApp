@@ -98,7 +98,7 @@ export async function sendTestPush(): Promise<PushResult & { sent?: number }> {
     data.map((d) =>
       pushTo(d, {
         title: "Notifications are on",
-        body: `You'll hear here when something happens in DaLin, ${me.displayName}.`,
+        body: `You'll hear here when something happens in Dalin, ${me.displayName}.`,
         href: "/app/notifications",
       }),
     ),

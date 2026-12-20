@@ -251,7 +251,7 @@ as $$
 begin
   if tg_op = 'INSERT' then
     perform private.notify('note_received', private.actor_name() || ' left you a note',
-      'Open DaLin to read it.', '/app#note-' || new.id,
+      'Open Dalin to read it.', '/app#note-' || new.id,
       p_note => new.id, p_recipient => new.recipient_id, p_visible => new.deliver_on);
   elsif old.reply is null and new.reply is not null then
     perform private.notify('note_reply', private.actor_name() || ' replied to your note',

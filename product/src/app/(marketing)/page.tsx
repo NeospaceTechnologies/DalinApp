@@ -76,7 +76,7 @@ const GROUPS: { title: string; lead: string; features: Feature[] }[] = [
   },
   {
     title: "Love each other on purpose",
-    lead: "Busy weeks make it easy to drift. DaLin gives you small, daily ways to reach for each other.",
+    lead: "Busy weeks make it easy to drift. Dalin gives you small, daily ways to reach for each other.",
     features: [
       {
         icon: Mail,
@@ -414,7 +414,11 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20">
+      <section
+        id="pricing"
+        aria-labelledby="pricing-title"
+        className="scroll-mt-32 sm:scroll-mt-20"
+      >
         <div className="mx-auto flex max-w-240 flex-col gap-10 px-4 py-16 md:py-24">
           <div className="flex flex-col items-center gap-3 text-center">
             <h2 id="pricing-title" className="text-section md:text-section-lg">

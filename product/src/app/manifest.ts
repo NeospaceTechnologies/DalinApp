@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/constants";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
-    short_name: "DaLin",
+    short_name: "Dalin",
     description: "A private home for the two of you: diary, photos, notes, plans and dreams.",
     start_url: "/app",
     scope: "/",

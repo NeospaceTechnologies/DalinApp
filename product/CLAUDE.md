@@ -1,6 +1,6 @@
-# DaLin (the product): a private home for serious couples
+# Dalin (the product): a private home for serious couples
 
-The paid, multi-couple version of DaLin, at **dalin.app**. It lives in `product/` as its **own Next.js app, own Supabase project and own Vercel project** (Root Directory `product`). The repo root is the founders' personal diary; read the root `CLAUDE.md` for the shared design system and conventions.
+The paid, multi-couple version of Dalin, at **dalin.app**. It lives in `product/` as its **own Next.js app, own Supabase project and own Vercel project** (Root Directory `product`). The repo root is the founders' personal diary; read the root `CLAUDE.md` for the shared design system and conventions.
 
 **Status (Dec 2026):** feature-complete for launch. Migrations `0001`–`0006` are written and tested in PGlite (`75 passed`), but no product Supabase project, Stripe account or Vercel project exists yet (see Setup). Legal pages are drafts (`LEGAL.reviewed = false`).
 

@@ -35,6 +35,23 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             Try free
           </Link>
         </div>
+        {/* Phones: About and Pricing don't fit beside Sign in and Try free, so they get a row of their own. */}
+        <nav aria-label="Site" className="border-t border-sand/70 sm:hidden">
+          <div className="mx-auto flex w-full max-w-280 items-center gap-1 px-2">
+            <Link
+              href="/about"
+              className="flex h-11 flex-1 items-center justify-center rounded-xl text-label font-medium text-ink no-underline hover:bg-linen"
+            >
+              About
+            </Link>
+            <Link
+              href="/#pricing"
+              className="flex h-11 flex-1 items-center justify-center rounded-xl text-label font-medium text-ink no-underline hover:bg-linen"
+            >
+              Pricing
+            </Link>
+          </div>
+        </nav>
       </header>
       <div className="flex-1">{children}</div>
       <footer className="border-t border-sand">

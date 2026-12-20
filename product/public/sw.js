@@ -1,5 +1,5 @@
 /*
- * DaLin service worker: shows push notifications and opens the right page
+ * Dalin service worker: shows push notifications and opens the right page
  * when one is tapped. It doesn't cache pages (the diary is always live).
  */
 
@@ -18,11 +18,11 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "DaLin", body: event.data ? event.data.text() : "" };
+    data = { title: "Dalin", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
     (async () => {
-      await self.registration.showNotification(data.title || "DaLin", {
+      await self.registration.showNotification(data.title || "Dalin", {
         body: data.body || "",
         tag: data.tag,
         icon: "/icons/icon-192.png",

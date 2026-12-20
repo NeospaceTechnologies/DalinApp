@@ -140,11 +140,11 @@ export function PushSettings() {
 
       {state === "needs-install" && (
         <div className="rounded-xl bg-linen px-4 py-3 text-ink-soft">
-          <p className="font-medium text-ink">On iPhone, add DaLin to your Home Screen first:</p>
+          <p className="font-medium text-ink">On iPhone, add Dalin to your Home Screen first:</p>
           <ol className="mt-1 list-decimal pl-5">
             <li>In Safari, tap the Share button.</li>
             <li>Choose &ldquo;Add to Home Screen&rdquo;, then Add.</li>
-            <li>Open DaLin from the new Home Screen icon and come back to this page.</li>
+            <li>Open Dalin from the new Home Screen icon and come back to this page.</li>
           </ol>
         </div>
       )}

@@ -2,7 +2,7 @@ import type Stripe from "stripe";
 import { recordCustomer, recordSubscription, stripe } from "@/lib/billing";
 
 /*
- * Stripe → DaLin. Point a Stripe webhook endpoint at /api/stripe/webhook with
+ * Stripe → Dalin. Point a Stripe webhook endpoint at /api/stripe/webhook with
  * these events: checkout.session.completed, customer.subscription.created,
  * customer.subscription.updated, customer.subscription.deleted,
  * invoice.payment_failed, invoice.paid. Its signing secret goes in

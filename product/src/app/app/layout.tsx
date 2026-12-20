@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import AppLoading from "./loading";
 
 export const metadata: Metadata = {
-  title: { default: "Home", template: "%s · DaLin" },
+  title: { default: "Home", template: "%s · Dalin" },
   robots: { index: false, follow: false },
 };
 

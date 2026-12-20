@@ -1,5 +1,5 @@
 /** The product name. Never mention the founders anywhere a customer can see. */
-export const SITE_NAME = "DaLin";
+export const SITE_NAME = "Dalin";
 
 export const TAGLINE = "Your love story, kept together.";
 
@@ -98,7 +98,7 @@ export const MARRIED_FEATURES = [
  * launch and set reviewed once a lawyer has checked the privacy policy and terms.
  */
 export const LEGAL = {
-  entity: "the DaLin team",
+  entity: "the Dalin team",
   email: "hello@dalin.app",
   reviewed: false,
 };
