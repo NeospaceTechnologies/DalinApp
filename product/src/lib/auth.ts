@@ -36,6 +36,8 @@ export type Couple = {
   billingInterval: "month" | "year" | null;
   billingStage: Stage | null;
   currentPeriodEnd: string | null;
+  /** Free access given by an admin (migration 0007). */
+  compUntil: string | null;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
   storageUsedBytes: number;
@@ -89,7 +91,7 @@ const getCouple = cache(async (): Promise<Couple | null> => {
   const { data: c } = await db
     .from("couples")
     .select(
-      "id, name, stage, anniversary, time_zone, currency, trial_ends_at, subscription_status, billing_interval, billing_stage, current_period_end, stripe_customer_id, stripe_subscription_id, storage_used_bytes",
+      "id, name, stage, anniversary, time_zone, currency, trial_ends_at, subscription_status, billing_interval, billing_stage, current_period_end, comp_until, stripe_customer_id, stripe_subscription_id, storage_used_bytes",
     )
     .maybeSingle();
   if (!c) return null;
@@ -115,6 +117,7 @@ const getCouple = cache(async (): Promise<Couple | null> => {
     billingInterval: c.billing_interval,
     billingStage: c.billing_stage,
     currentPeriodEnd: c.current_period_end,
+    compUntil: c.comp_until,
     stripeCustomerId: c.stripe_customer_id,
     stripeSubscriptionId: c.stripe_subscription_id,
     storageUsedBytes: Number(c.storage_used_bytes),

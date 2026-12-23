@@ -1,9 +1,9 @@
-import { requireAdmin } from "@/lib/admin";
+import { requireSuperAdmin } from "@/lib/admin";
 import { createClient } from "@/lib/supabase/server";
 
-/** CSV exports for the owner: consented marketing contacts, or the singles waitlist. Never faith. */
+/** CSV exports for super admins (each one is logged): consented marketing contacts, or the singles waitlist. Never faith. */
 export async function GET(request: Request) {
-  await requireAdmin();
+  await requireSuperAdmin();
   const list = new URL(request.url).searchParams.get("list");
   const db = await createClient();
   const { data, error } =

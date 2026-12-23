@@ -2,7 +2,7 @@
 
 The paid, multi-couple version of Dalin, at **dalin.app**. It lives in `product/` as its **own Next.js app, own Supabase project and own Vercel project** (Root Directory `product`). The repo root is the founders' personal diary; read the root `CLAUDE.md` for the shared design system and conventions.
 
-**Status (Dec 2026):** feature-complete for launch. Migrations `0001`–`0006` are written and tested in PGlite (`75 passed`), but no product Supabase project, Stripe account or Vercel project exists yet (see Setup). Legal pages are drafts (`LEGAL.reviewed = false`).
+**Status (Dec 2026):** feature-complete for launch. Migrations `0001`–`0007` are written and tested in PGlite (`75 passed`; 0007 super admin `27 passed`), but no product Supabase project, Stripe account or Vercel project exists yet (see Setup). Legal pages are drafts (`LEGAL.reviewed = false`).
 
 ---
 
@@ -59,6 +59,7 @@ Migrations in `supabase/migrations/`, tested with PGlite (scratchpad test `test-
 - `0004_billing_admin`: Stripe columns, billing RPCs, `delete_my_account()`, owner admin (`private.admins`, `is_admin()`, `admin_*`).
 - `0005_wedding`: weddings, guests, budget, checklist, gifts, guest RPCs (`get_invitation`, `submit_rsvp`, `check_in_guest` with PIN rate limit, `reset_guest_token`).
 - `0006_together`: milestones, conversations (+ `conversation_progress()`), date ideas, important dates, children, child moments, journal, check-ins (+ `checkin_progress()`), money.
+- `0007_super_admin`: admin roles (`super`, `support`) in `private.admins`, `admin_role()`, audit log (`private.admin_audit`), free access (`couples.comp_until`, honoured by `couple_access()`), feature usage (`private.feature_items` view), and the `admin_*` RPCs for the console.
 
 Functions used in policies must be in `public` (authenticated can't reach `private`). Every new public function: `revoke execute … from public, anon`, then grant.
 
@@ -69,17 +70,26 @@ Same Cloudinary account as the personal site (decided Dec 2026: switch only when
 ## Routes
 
 - Marketing: `/`, `/about` (no founder story, ever), `/privacy`, `/terms`. Auth: `/signup`, `/login`, `/check-email`, `/forgot-password`, `/reset-password`, `/auth/confirm`. `/onboarding`, `/join/[code]`.
-- App: `/app/**` (see `src/components/app/nav-items.ts`). Guests: `/i/[token]`, `/i/[token]/door` (public, noindex). Owner: `/admin` (+ `/admin/export?list=marketing|waitlist`), 404 unless in `private.admins`.
+- App: `/app/**` (see `src/components/app/nav-items.ts`). Guests: `/i/[token]`, `/i/[token]/door` (public, noindex). Admin console: `/admin` (overview), `/admin/features`, `/admin/couples` (+ `/[id]`), `/admin/people`, `/admin/team`, `/admin/audit`, `/admin/export?list=marketing|waitlist`; 404 unless in `private.admins` (see Admin console).
 - `src/proxy.ts` sends signed-out visitors on `/app`, `/admin` or `/onboarding` to `/login?next=…`; `safeNext()` allows only internal paths.
 - API: `/api/stripe/webhook`, `/api/cron/push` (Vercel Cron, hourly, `CRON_SECRET`).
 
 ## Setup (once)
 
-1. **Supabase:** new project; run `0001`…`0006` in order in the SQL Editor. Auth: sign-ups on, email confirmation on, Site URL `https://dalin.app`, redirect URLs `https://dalin.app/auth/confirm` and `http://localhost:3000/auth/confirm`; custom SMTP. Read the secrets: `select key, value from private.app_config;` (`billing_secret`, `push_secret`). Make yourself owner: `insert into private.admins (profile_id) select id from auth.users where email = '<you>';`
+1. **Supabase:** new project; run `0001`…`0007` in order in the SQL Editor. Auth: sign-ups on, email confirmation on, Site URL `https://dalin.app`, redirect URLs `https://dalin.app/auth/confirm` and `http://localhost:3000/auth/confirm`; custom SMTP. Read the secrets: `select key, value from private.app_config;` (`billing_secret`, `push_secret`). Make yourself super admin: `insert into private.admins (profile_id, role) select id, 'super' from auth.users where email = '<you>';` (everyone else is added at `/admin/team`)
 2. **Stripe:** two products (Dating, Married), each with a monthly and yearly USD price → `STRIPE_PRICE_*`. Webhook to `https://dalin.app/api/stripe/webhook` with `checkout.session.completed`, `customer.subscription.created|updated|deleted`, `invoice.paid`, `invoice.payment_failed` → `STRIPE_WEBHOOK_SECRET`. Turn on the Customer Portal (cancel, update card, invoices).
 3. **Push:** `npx web-push generate-vapid-keys`.
 4. **Vercel:** new project from this repo, Root Directory `product`, env vars from `.env.local.example`. Hourly cron needs the Pro plan (also required for commercial use). Add the domain `dalin.app` and set its DNS at the registrar as Vercel shows.
 5. Root `vercel.json` has an `ignoreCommand` so changes only in `product/` don't redeploy the personal site.
+
+## Admin console
+
+`/admin`, for the product owner and support staff (migration 0007; `src/lib/admin.ts`). Two roles: **super** (everything) and **support** (reports, couples, people, extend trials). Anyone else gets a 404. The database checks the role in every `admin_*` RPC, and every change and export goes to the audit log (`/admin/audit`); deleted people appear there with masked emails.
+
+- **Overview:** needs attention (trials ending, failing payments, cancellations, couples waiting for a partner), money (MRR estimate, plan mix, trial → paid), growth with a 30-day sign-up chart, engagement (active couples = added something), storage, countries, exports (super).
+- **Features:** per feature, couples using it, uptake on their plan, items in all, last 7 and 30 days, last used. Counts only (`private.feature_items`).
+- **Couples / couple page:** search and filter by access; account, billing, Stripe link, members, counts per feature, admin history. Actions: extend trial (1–60 days), give free access (1–24 months, with a reason; `comp_until`, shown to the couple as a gift), end free access, delete an account or the whole couple (cancels Stripe, deletes files). Couples with an admin in them can't be deleted; there is always at least one super admin.
+- **Never in the console:** anything couples write or upload, and faith.
 
 ## Legal
 

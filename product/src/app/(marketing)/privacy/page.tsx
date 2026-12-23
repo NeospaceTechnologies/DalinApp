@@ -62,11 +62,14 @@ export default function PrivacyPage() {
 
       <h2 className="text-section">Who can see your space</h2>
       <p>
-        Only the two people in your couple. Photo location data is removed on your device before
-        upload, and photos are stored privately: each one opens only through a link signed by our
-        server for your couple. Our service providers process data on our behalf under contract:
-        Vercel (hosting), Supabase (database and sign-in), Cloudinary (photo storage), Stripe
-        (payments) and our email provider. Some of them store data outside your country.
+        Only the two people in your couple. Our small support team can see your account details
+        (name, email, country, plan) and how many entries, photos and other items you have, so we
+        can help when something goes wrong, but never what you write or upload. Photo location data
+        is removed on your device before upload, and photos are stored privately: each one opens
+        only through a link signed by our server for your couple. Our service providers process data
+        on our behalf under contract: Vercel (hosting), Supabase (database and sign-in), Cloudinary
+        (photo storage), Stripe (payments) and our email provider. Some of them store data outside
+        your country.
       </p>
 
       <h2 className="text-section">Your rights</h2>
