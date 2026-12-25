@@ -21,6 +21,7 @@ function TextField({
   type = "text",
   autoComplete,
   hint,
+  defaultValue,
 }: {
   name: string;
   label: string;
@@ -28,13 +29,14 @@ function TextField({
   type?: string;
   autoComplete?: string;
   hint?: string;
+  defaultValue?: string;
 }) {
   const error = state.fieldErrors?.[name];
   const shared = {
     id: name,
     name,
     autoComplete,
-    defaultValue: state.values?.[name],
+    defaultValue: state.values?.[name] ?? defaultValue,
     "aria-invalid": Boolean(error) || undefined,
     "aria-describedby": describedBy(name, { hint, error }),
   };
@@ -82,7 +84,15 @@ export function SignInForm({ next, linkError }: { next?: string; linkError?: boo
   );
 }
 
-export function SignUpForm({ next }: { next?: string }) {
+export function SignUpForm({
+  next,
+  giftCode,
+  giftHint,
+}: {
+  next?: string;
+  giftCode?: string;
+  giftHint?: string;
+}) {
   const [state, action, pending] = useActionState(signUp, {});
   const termsError = state.fieldErrors?.terms;
   return (
@@ -101,6 +111,14 @@ export function SignUpForm({ next }: { next?: string }) {
         type="password"
         autoComplete="new-password"
         hint="At least 10 characters."
+        state={state}
+      />
+      <TextField
+        name="giftCode"
+        label="Gift code (optional)"
+        autoComplete="off"
+        hint={giftHint}
+        defaultValue={giftCode}
         state={state}
       />
       <label className="flex items-start gap-3 text-label">

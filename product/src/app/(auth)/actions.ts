@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { giftCodeSchema } from "@/lib/gift";
 import { siteUrl, safeNext } from "@/lib/site";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -30,7 +31,10 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   const values = {
     displayName: String(formData.get("displayName") ?? ""),
     email: String(formData.get("email") ?? ""),
+    giftCode: String(formData.get("giftCode") ?? ""),
   };
+  const gift = giftCodeSchema.safeParse(values.giftCode);
+  if (!gift.success) return { values, fieldErrors: { giftCode: gift.error.issues[0]?.message } };
   const parsed = signUpSchema.safeParse({
     ...values,
     password: formData.get("password"),
@@ -50,6 +54,8 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
       data: {
         display_name: parsed.data.displayName,
         marketing_opt_in: parsed.data.marketing === "on",
+        // Applied when they create their space (onboarding), checked by the database.
+        ...(gift.data ? { gift_code: gift.data } : {}),
       },
     },
   });

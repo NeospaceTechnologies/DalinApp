@@ -85,15 +85,35 @@ const getSession = cache(async () => {
   return profile;
 });
 
+type CoupleRow = {
+  id: string;
+  name: string;
+  stage: Stage;
+  anniversary: string | null;
+  time_zone: string;
+  currency: string;
+  trial_ends_at: string;
+  subscription_status: string;
+  billing_interval: "month" | "year" | null;
+  billing_stage: Stage | null;
+  current_period_end: string | null;
+  comp_until?: string | null;
+  stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  storage_used_bytes: number | string;
+};
+
 /** The signed-in person's couple, or null before onboarding. Cached per request. */
 const getCouple = cache(async (): Promise<Couple | null> => {
   const db = await createClient();
-  const { data: c } = await db
-    .from("couples")
-    .select(
-      "id, name, stage, anniversary, time_zone, currency, trial_ends_at, subscription_status, billing_interval, billing_stage, current_period_end, comp_until, stripe_customer_id, stripe_subscription_id, storage_used_bytes",
-    )
-    .maybeSingle();
+  const columns =
+    "id, name, stage, anniversary, time_zone, currency, trial_ends_at, subscription_status, billing_interval, billing_stage, current_period_end, stripe_customer_id, stripe_subscription_id, storage_used_bytes";
+  const first = await db.from("couples").select(`${columns}, comp_until`).maybeSingle<CoupleRow>();
+  let c = first.data;
+  // 42703: comp_until is missing because migration 0007 hasn't been run. Read without it.
+  if (first.error?.code === "42703") {
+    c = (await db.from("couples").select(columns).maybeSingle<CoupleRow>()).data;
+  }
   if (!c) return null;
   const [members, invite, access] = await Promise.all([
     db
@@ -117,7 +137,7 @@ const getCouple = cache(async (): Promise<Couple | null> => {
     billingInterval: c.billing_interval,
     billingStage: c.billing_stage,
     currentPeriodEnd: c.current_period_end,
-    compUntil: c.comp_until,
+    compUntil: c.comp_until ?? null,
     stripeCustomerId: c.stripe_customer_id,
     stripeSubscriptionId: c.stripe_subscription_id,
     storageUsedBytes: Number(c.storage_used_bytes),

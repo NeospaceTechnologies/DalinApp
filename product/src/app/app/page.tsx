@@ -37,7 +37,7 @@ const LIMIT = 60;
 export default async function HomePage({ searchParams }: PageProps<"/app">) {
   const [member, { couple }] = await Promise.all([requireMember(), requireCouple()]);
   const params = await searchParams;
-  const { welcome, joined, password, draft: draftParam } = params;
+  const { welcome, joined, password, gift, draft: draftParam } = params;
   const married = couple.stage === "married";
 
   const [{ entries, hasMore }, notes, draftCount, noteDraft, dates, wedding, work] =
@@ -97,7 +97,9 @@ export default async function HomePage({ searchParams }: PageProps<"/app">) {
             ? "Your password is changed. Other devices have been signed out."
             : joined
               ? `You've joined ${couple.name}. Welcome!`
-              : "Your space is ready. Now invite your partner."}
+              : gift
+                ? `Your space is ready, and your gift code is on: Dalin is free until ${format(parseISO(couple.trialEndsAt), "d MMMM")}. Now invite your partner.`
+                : "Your space is ready. Now invite your partner."}
         </p>
       )}
 

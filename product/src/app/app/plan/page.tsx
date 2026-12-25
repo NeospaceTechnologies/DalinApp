@@ -1,7 +1,11 @@
 import { format, parseISO } from "date-fns";
 import { Check, Globe } from "lucide-react";
 import type { Metadata } from "next";
+import { FormNotice } from "@/components/app/form-notice";
 import { CheckoutButton, ManageBillingButton } from "@/components/app/plan-buttons";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { buttonClasses } from "@/components/ui/button";
 import { requireCouple } from "@/lib/auth";
 import { accessSummary } from "@/lib/access";
@@ -14,12 +18,14 @@ import {
 } from "@/lib/constants";
 import { formatBytes } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { redeemGiftCode } from "./actions";
 
 export const metadata: Metadata = { title: "Plan" };
 
 export default async function PlanPage({ searchParams }: PageProps<"/app/plan">) {
   const { couple } = await requireCouple("/app/plan");
-  const { paid, locked } = await searchParams;
+  const params = await searchParams;
+  const { paid, locked } = params;
   const plan = PLANS[couple.stage];
   const summary = accessSummary(couple);
   const limit = plan.storageGb * 1024 ** 3;
@@ -30,6 +36,7 @@ export default async function PlanPage({ searchParams }: PageProps<"/app/plan">)
 
   return (
     <div className="mx-auto flex max-w-160 flex-col gap-8">
+      <FormNotice params={params} />
       {paid === "1" && (
         <p role="status" className="rounded-xl bg-linen px-4 py-3 text-ink">
           Thank you! Your payment went through. It can take a minute to show here.
@@ -95,6 +102,23 @@ export default async function PlanPage({ searchParams }: PageProps<"/app/plan">)
               <ManageBillingButton />
             </div>
           )}
+        </section>
+      )}
+
+      {!subscribed && (
+        <section id="gift" className="flex flex-col gap-3 rounded-xl border border-sand p-5">
+          <h2 className="text-card-sm">Have a gift code?</h2>
+          <form action={redeemGiftCode} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <Field id="gift-code" label="Gift code" className="flex-1">
+              <Input id="gift-code" name="code" autoComplete="off" maxLength={24} required />
+            </Field>
+            <Button type="submit" variant="secondary">
+              Use code
+            </Button>
+          </form>
+          <p className="text-caption text-muted">
+            One code per couple. It adds free days to your trial.
+          </p>
         </section>
       )}
 

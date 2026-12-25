@@ -1,9 +1,13 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireCouple } from "@/lib/auth";
 import { billingConfigured, createCheckout, createPortal, type Interval } from "@/lib/billing";
+import { back } from "@/lib/forms";
+import { GIFT_MESSAGES, type GiftResult, giftCodeSchema } from "@/lib/gift";
 import { siteUrl } from "@/lib/site";
+import { createClient } from "@/lib/supabase/server";
 
 export type PlanResult = { error?: string };
 
@@ -45,4 +49,19 @@ export async function openBillingPortal(): Promise<PlanResult> {
   }
   if (!url) return { error: "Couldn't open billing. Try again." };
   redirect(url);
+}
+
+/** Applies a gift code (a giveaway) to the couple's free trial. */
+export async function redeemGiftCode(fd: FormData) {
+  await requireCouple("/app/plan");
+  const parsed = giftCodeSchema.safeParse(String(fd.get("code") ?? ""));
+  if (!parsed.success) back("/app/plan#gift", parsed.error.issues[0]?.message);
+  if (!parsed.data) back("/app/plan#gift", "Enter your gift code.");
+  const db = await createClient();
+  const { data, error } = await db.rpc("redeem_gift_code", { p_code: parsed.data });
+  if (error) back("/app/plan#gift", "Couldn't use the gift code right now. Try again later.");
+  const result = data as GiftResult;
+  if (result !== "applied") back("/app/plan#gift", GIFT_MESSAGES[result]);
+  revalidatePath("/app", "layout");
+  back("/app/plan", "Gift code applied. Enjoy Dalin, and Merry Christmas!", "ok");
 }

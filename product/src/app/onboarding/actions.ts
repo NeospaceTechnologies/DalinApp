@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { FormState } from "@/app/(auth)/actions";
 import { requireUser } from "@/lib/auth";
+import { giftCodeSchema } from "@/lib/gift";
 import { createClient } from "@/lib/supabase/server";
 import { createCoupleSchema, inviteCodeSchema, timeZoneSchema } from "@/lib/validation";
 
@@ -45,6 +46,14 @@ export async function createCouple(_prev: FormState, formData: FormData): Promis
       .from("couples")
       .update({ time_zone: zone.data })
       .eq("id", coupleId as string);
+  }
+  // A gift code given at sign-up. Best effort: a bad or ended code just leaves the normal trial.
+  const { data: claims } = await db.auth.getClaims();
+  const meta = claims?.claims?.user_metadata as { gift_code?: unknown } | undefined;
+  const gift = giftCodeSchema.safeParse(meta?.gift_code ?? "");
+  if (gift.success && gift.data) {
+    const { data: result } = await db.rpc("redeem_gift_code", { p_code: gift.data });
+    if (result === "applied") redirect("/app?welcome=1&gift=1");
   }
   redirect("/app?welcome=1");
 }

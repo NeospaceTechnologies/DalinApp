@@ -2,7 +2,7 @@
 
 The paid, multi-couple version of Dalin, at **dalin.app**. It lives in `product/` as its **own Next.js app, own Supabase project and own Vercel project** (Root Directory `product`). The repo root is the founders' personal diary; read the root `CLAUDE.md` for the shared design system and conventions.
 
-**Status (Dec 2026):** feature-complete for launch. Migrations `0001`–`0007` are written and tested in PGlite (`75 passed`; 0007 super admin `27 passed`), but no product Supabase project, Stripe account or Vercel project exists yet (see Setup). Legal pages are drafts (`LEGAL.reviewed = false`).
+**Status (Dec 2026):** feature-complete for launch. Migrations `0001`–`0008` are written and tested in PGlite (`75 passed`; 0007 super admin `27 passed`; 0008 gift codes `13 passed`, with and without 0007), but no product Supabase project, Stripe account or Vercel project exists yet (see Setup). Legal pages are drafts (`LEGAL.reviewed = false`).
 
 ---
 
@@ -29,6 +29,7 @@ The paid, multi-couple version of Dalin, at **dalin.app**. It lives in `product/
 
 - **Custom domain add-on: $70 a year** (`CUSTOM_DOMAIN`), the couple's own address (e.g. `amaandtunde.com`) opening their space. Requested by email from Plan & billing; set up by hand (buy the domain, add it to the Vercel project, add `https://<domain>/auth/confirm` to Supabase redirect URLs) and paid through a Stripe payment link.
 - **Public promise:** at least one new feature every month (`NEW_FEATURE_PROMISE`), shown on the landing and About pages. Keep it true.
+- **Gift codes** (`src/lib/gift.ts`, migration 0008): entered at sign-up (`?code=` fills it in; saved as `gift_code` in the account's metadata and applied when the space is created) or on Plan & billing. They only lengthen a trial, never touch paying couples. New giveaway: insert a row into `private.gift_codes` and update `CURRENT_GIFT`. Uses: `select code, count(*) from private.gift_redemptions group by code;`
 - **3-day free trial, no card**, from couple creation (`trial_ends_at`). The owner can extend trials at `/admin`.
 - Prices live in `src/lib/constants.ts` (`PLANS`, feature lists `SHARED_FEATURES`, `DATING_FEATURES`, `MARRIED_FEATURES`) and must match the Stripe prices.
 - **Stripe** (`src/lib/billing.ts`): Checkout (keeps the remaining trial), Customer Portal, webhook at `/api/stripe/webhook`. Stripe `trialing`/`active` map to our `active`; `past_due` gets 3 days' grace; canceled stays active until `current_period_end`. Switching dating → married in Settings moves the subscription to the married price **from the next renewal** (no proration).
@@ -60,6 +61,7 @@ Migrations in `supabase/migrations/`, tested with PGlite (scratchpad test `test-
 - `0005_wedding`: weddings, guests, budget, checklist, gifts, guest RPCs (`get_invitation`, `submit_rsvp`, `check_in_guest` with PIN rate limit, `reset_guest_token`).
 - `0006_together`: milestones, conversations (+ `conversation_progress()`), date ideas, important dates, children, child moments, journal, check-ins (+ `checkin_progress()`), money.
 - `0007_super_admin`: admin roles (`super`, `support`) in `private.admins`, `admin_role()`, audit log (`private.admin_audit`), free access (`couples.comp_until`, honoured by `couple_access()`), feature usage (`private.feature_items` view), and the `admin_*` RPCs for the console.
+- `0008_gift_codes`: gift codes that stretch a couple's free trial to a fixed date (`private.gift_codes`, one per couple in `private.gift_redemptions`, `redeem_gift_code()`); seeds **DALINXMAS** (use by 4 Jan 2027, free until 7 Jan, Lagos time). Doesn't need 0007.
 
 Functions used in policies must be in `public` (authenticated can't reach `private`). Every new public function: `revoke execute … from public, anon`, then grant.
 
@@ -76,7 +78,7 @@ Same Cloudinary account as the personal site (decided Dec 2026: switch only when
 
 ## Setup (once)
 
-1. **Supabase:** new project; run `0001`…`0007` in order in the SQL Editor. Auth: sign-ups on, email confirmation on, Site URL `https://dalin.app`, redirect URLs `https://dalin.app/auth/confirm` and `http://localhost:3000/auth/confirm`; custom SMTP. Read the secrets: `select key, value from private.app_config;` (`billing_secret`, `push_secret`). Make yourself super admin: `insert into private.admins (profile_id, role) select id, 'super' from auth.users where email = '<you>';` (everyone else is added at `/admin/team`)
+1. **Supabase:** new project; run `0001`…`0008` in order in the SQL Editor. Auth: sign-ups on, email confirmation on, Site URL `https://dalin.app`, redirect URLs `https://dalin.app/auth/confirm` and `http://localhost:3000/auth/confirm`; custom SMTP. Read the secrets: `select key, value from private.app_config;` (`billing_secret`, `push_secret`). Make yourself super admin: `insert into private.admins (profile_id, role) select id, 'super' from auth.users where email = '<you>';` (everyone else is added at `/admin/team`)
 2. **Stripe:** two products (Dating, Married), each with a monthly and yearly USD price → `STRIPE_PRICE_*`. Webhook to `https://dalin.app/api/stripe/webhook` with `checkout.session.completed`, `customer.subscription.created|updated|deleted`, `invoice.paid`, `invoice.payment_failed` → `STRIPE_WEBHOOK_SECRET`. Turn on the Customer Portal (cancel, update card, invoices).
 3. **Push:** `npx web-push generate-vapid-keys`.
 4. **Vercel:** new project from this repo, Root Directory `product`, env vars from `.env.local.example`. Hourly cron needs the Pro plan (also required for commercial use). Add the domain `dalin.app` and set its DNS at the registrar as Vercel shows.
