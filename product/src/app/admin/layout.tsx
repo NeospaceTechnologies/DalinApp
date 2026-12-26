@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { requireAdmin } from "@/lib/admin";
@@ -18,8 +19,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <div className="flex h-11 items-center justify-between gap-3">
             <Link
               href="/admin"
-              className="font-serif text-card-sm font-semibold text-ink no-underline"
+              className="inline-flex items-center gap-2 font-serif text-card-sm font-semibold text-ink no-underline"
             >
+              <LogoMark />
               {SITE_NAME} · admin
             </Link>
             <Link href="/app" className="text-label">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useRef } from "react";
 import { buttonClasses } from "@/components/ui/button";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { Stage } from "@/lib/constants";
@@ -19,8 +20,9 @@ export function AppHeader({ stage }: { stage: Stage | null }) {
       <div className="mx-auto flex h-14 max-w-300 items-center justify-between gap-4 pr-2 pl-5 md:h-16 md:px-6">
         <Link
           href="/app"
-          className="font-serif text-card-sm font-semibold text-ink no-underline hover:text-ink"
+          className="inline-flex items-center gap-2 font-serif text-card-sm font-semibold text-ink no-underline hover:text-ink"
         >
+          <LogoMark />
           {SITE_NAME}
         </Link>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -19,7 +20,11 @@ export default function GuestLayout({ children }: LayoutProps<"/i">) {
         </Suspense>
       </main>
       <footer className="px-5 pb-6 text-center text-caption text-muted">
-        Invitation made with <Link href="/">{SITE_NAME}</Link>
+        Invitation made with{" "}
+        <Link href="/" className="inline-flex items-center gap-1 align-middle">
+          <LogoMark className="size-4" />
+          {SITE_NAME}
+        </Link>
       </footer>
     </div>
   );

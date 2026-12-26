@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/logo-mark";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { CreateCoupleForm, JoinCoupleForm } from "@/components/onboarding/onboarding-forms";
@@ -25,7 +26,11 @@ async function OnboardingPageContent({ searchParams }: PageProps<"/onboarding">)
   return (
     <div className="flex min-h-dvh flex-col bg-ivory">
       <header className="mx-auto w-full max-w-140 px-4 pt-6">
-        <Link href="/" className="font-serif text-card-sm font-semibold text-ink no-underline">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 font-serif text-card-sm font-semibold text-ink no-underline"
+        >
+          <LogoMark />
           {SITE_NAME}
         </Link>
       </header>
