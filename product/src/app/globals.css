@@ -165,3 +165,41 @@
     }
   }
 }
+
+/* Christmas and New Year snowfall (src/components/marketing/holiday.tsx). */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowflake {
+  position: absolute;
+  top: -32px;
+  display: block;
+  animation-name: dalin-snow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.snowflake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes dalin-snow {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), calc(100vh + 64px), 0) rotate(360deg);
+  }
+}
+/* Less motion: the flakes stay still, scattered down the page. */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    top: var(--rest, 0);
+    animation: none;
+  }
+}

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { HolidayDecor, HolidayHat } from "@/components/marketing/holiday";
 import { SITE_NAME } from "@/lib/constants";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col bg-ivory">
+      <HolidayDecor />
       <header className="mx-auto w-full max-w-120 px-4 pt-6">
-        <Link href="/" className="font-serif text-card-sm font-semibold text-ink no-underline">
+        <Link
+          href="/"
+          className="relative font-serif text-card-sm font-semibold text-ink no-underline"
+        >
+          <HolidayHat />
           {SITE_NAME}
         </Link>
       </header>

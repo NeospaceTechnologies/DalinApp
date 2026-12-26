@@ -1,8 +1,10 @@
 import { Gift, Heart, Sparkles, type LucideIcon } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { CopyCode } from "@/components/marketing/copy-code";
 import { buttonClasses } from "@/components/ui/button";
 import { PLANS } from "@/lib/constants";
+import { CURRENT_GIFT, giftIsOn } from "@/lib/gift";
 
 type Season = {
   icon: LucideIcon;
@@ -11,6 +13,8 @@ type Season = {
   body: string[];
   cta: string;
   note: string;
+  /** A gift code shown with a copy button; the main button then fills it in at sign-up. */
+  code?: string;
 };
 
 const yearly = `Yearly from $${PLANS.dating.yearly} for both of you.`;
@@ -77,7 +81,24 @@ function newYear(): Season {
   };
 }
 
+/** The Christmas giveaway, while its code can be used (src/lib/gift.ts). */
+function giftSeason(): Season {
+  return {
+    icon: Gift,
+    eyebrow: "Our Christmas gift to you",
+    title: `Dalin is free until ${CURRENT_GIFT.until}`,
+    body: [
+      "Start the new year with a home for your love story: your diary, your photos, love notes for the morning and every plan you're making together.",
+      `Sign up by ${CURRENT_GIFT.redeemBy} with this code, and you both get Dalin free until ${CURRENT_GIFT.until}. No card needed.`,
+    ],
+    cta: "Sign up with the code",
+    note: `One code per couple. After ${CURRENT_GIFT.until}, ${yearly.toLowerCase()}`,
+    code: CURRENT_GIFT.code,
+  };
+}
+
 function currentSeason(now: Date): Season | null {
+  if (giftIsOn(now.getTime())) return giftSeason();
   const key = (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
   const hit = SEASONS.find(
     ({ from, to }) => key >= from[0] * 100 + from[1] && key <= to[0] * 100 + to[1],
@@ -88,10 +109,11 @@ function currentSeason(now: Date): Season | null {
 /** A seasonal call to action under the hero; renders nothing outside a campaign. */
 export async function SeasonalBanner() {
   "use cache";
-  cacheLife("hours");
+  // Minutes, so the gift code goes when it ends (it is refused after that anyway).
+  cacheLife("minutes");
   const season = currentSeason(new Date());
   if (!season) return null;
-  const { icon: Icon, eyebrow, title, body, cta, note } = season;
+  const { icon: Icon, eyebrow, title, body, cta, note, code } = season;
 
   return (
     <section aria-labelledby="season" className="px-4 pb-16 md:pb-24">
@@ -109,8 +131,12 @@ export async function SeasonalBanner() {
               {p}
             </p>
           ))}
+          {code && <CopyCode code={code} />}
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-            <Link href="/signup" className={buttonClasses({ size: "lg" })}>
+            <Link
+              href={code ? `/signup?code=${code}` : "/signup"}
+              className={buttonClasses({ size: "lg" })}
+            >
               {cta}
             </Link>
             <Link href="/#pricing" className={buttonClasses({ variant: "secondary", size: "lg" })}>

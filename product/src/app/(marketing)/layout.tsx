@@ -1,16 +1,19 @@
 import Link from "next/link";
+import { HolidayDecor, HolidayHat } from "@/components/marketing/holiday";
 import { buttonClasses } from "@/components/ui/button";
 import { SITE_NAME } from "@/lib/constants";
 
 export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col bg-ivory">
+      <HolidayDecor />
       <header className="sticky top-0 z-20 border-b border-sand/70 bg-ivory/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-280 items-center gap-2 px-4 py-3">
           <Link
             href="/"
-            className="mr-auto font-serif text-card font-semibold text-ink no-underline"
+            className="relative mr-auto font-serif text-card font-semibold text-ink no-underline"
           >
+            <HolidayHat />
             {SITE_NAME}
           </Link>
           <Link
