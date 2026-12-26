@@ -19,8 +19,6 @@ const FLAKES = Array.from({ length: 36 }, (_, i) => {
   return {
     left: (i * 37 + 11) % 100,
     size: 14 + ((i * 5) % 15),
-    // Where it rests when the visitor asks for less motion.
-    top: (i * 29 + 7) % 96,
     duration,
     delay: -((i * 13) % duration),
     drift: ((i % 5) - 2) * 30,
@@ -37,7 +35,7 @@ function Flake({ colour }: { colour: string }) {
   );
 }
 
-/** Colourful snow falling over the page; still flakes when the visitor asks for less motion. */
+/** Colourful snow falling over the page; slower and straight down when the visitor asks for less motion. */
 function Snowfall() {
   return (
     <div aria-hidden className="snowfall">
@@ -51,10 +49,9 @@ function Snowfall() {
               width: f.size,
               height: f.size,
               opacity: f.opacity,
-              animationDuration: `${f.duration}s`,
-              animationDelay: `${f.delay}s`,
+              "--dur": `${f.duration}s`,
+              "--delay": `${f.delay}s`,
               "--drift": `${f.drift}px`,
-              "--rest": `${f.top}vh`,
             } as CSSProperties
           }
         >

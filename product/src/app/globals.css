@@ -179,6 +179,8 @@
   top: -32px;
   display: block;
   animation-name: dalin-snow;
+  animation-duration: var(--dur, 12s);
+  animation-delay: var(--delay, 0s);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
@@ -196,10 +198,19 @@
     transform: translate3d(var(--drift, 0px), calc(100vh + 64px), 0) rotate(360deg);
   }
 }
-/* Less motion: the flakes stay still, scattered down the page. */
+/* Less motion: the snow still falls, but slowly and straight down, without spinning. */
+@keyframes dalin-snow-gentle {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(100vh + 64px), 0);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .snowflake {
-    top: var(--rest, 0);
-    animation: none;
+    animation-name: dalin-snow-gentle;
+    animation-duration: calc(var(--dur, 12s) * 2.5);
+    animation-delay: calc(var(--delay, 0s) * 2.5);
   }
 }
